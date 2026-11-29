@@ -1,0 +1,19 @@
+uuid: c28caa05-1381-46bc-ad20-dce21fb99f31
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_spotify_id
+    - node.type.song
+id: node.song.field_spotify_id
+field_name: field_spotify_id
+entity_type: node
+bundle: song
+label: 'Spotify ID'
+description: "The 22-character ID from the song's Spotify URL: open.spotify.com/track/<strong>ID</strong>"
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

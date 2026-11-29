@@ -1,0 +1,41 @@
+uuid: e1959f8e-1084-4976-96a8-10cf38a5faa6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.song.field_length
+    - field.field.node.song.field_spotify_id
+    - node.type.song
+  module:
+    - duration_field
+    - user
+id: node.song.default
+targetEntityType: node
+bundle: song
+mode: default
+content:
+  field_length:
+    type: duration_human_display
+    label: above
+    settings:
+      text_length: full
+      separator: space
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_spotify_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  search_api_excerpt: true

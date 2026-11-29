@@ -1,0 +1,9 @@
+uuid: e8f370b0-0bd9-4724-9063-694ce7aa9b98
+langcode: en
+status: true
+dependencies: {  }
+name: 'Music Genre'
+vid: music_genre
+description: 'Genres used to classify albums and artists.'
+weight: 0
+new_revision: false

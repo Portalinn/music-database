@@ -1,0 +1,23 @@
+uuid: b0946db6-e41b-47d4-9807-a09d004a40c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_length
+    - node.type.song
+  module:
+    - duration_field
+id: node.song.field_length
+field_name: field_length
+entity_type: node
+bundle: song
+label: Length
+description: 'Length of the song, e.g. 4 minutes 5 seconds.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  granularity: 'i:s'
+  include_weeks: false
+field_type: duration
