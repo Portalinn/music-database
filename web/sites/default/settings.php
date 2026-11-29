@@ -888,9 +888,16 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
  */
 # $settings['media_oembed_discovery_trusted_host_patterns'] = [];
 
-// Automatically generated include for settings managed by ddev.
+// Environment-specific settings (local DDEV / staging / production).
 if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev.php')) {
   include __DIR__ . '/settings.ddev.php';
+  include __DIR__ . '/settings.local.php';
+}
+elseif (getenv('STAGING_SERVER') == 'true') {
+  include __DIR__ . '/settings.staging.php';
+}
+else {
+  include __DIR__ . '/settings.production.php';
 }
 
 /**
