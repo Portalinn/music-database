@@ -1,0 +1,15 @@
+uuid: 341d79fc-6247-4343-a11f-65b244bf1707
+langcode: en
+status: true
+dependencies: {  }
+name: landscape_small
+label: 'Landscape small'
+effects:
+  aae7a610-b303-41d3-9c29-621e8c1f68ef:
+    uuid: aae7a610-b303-41d3-9c29-621e8c1f68ef
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 480
+      height: 270
+      anchor: center-center

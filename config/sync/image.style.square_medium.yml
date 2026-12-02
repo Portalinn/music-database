@@ -1,0 +1,15 @@
+uuid: 0322d0cf-4c49-47c1-8bf6-96c0d6b7b9a4
+langcode: en
+status: true
+dependencies: {  }
+name: square_medium
+label: 'Square medium'
+effects:
+  3f50d612-f494-41f1-b179-38cb96e5ed66:
+    uuid: 3f50d612-f494-41f1-b179-38cb96e5ed66
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 600
+      anchor: center-center

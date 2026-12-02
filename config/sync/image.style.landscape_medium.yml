@@ -1,0 +1,15 @@
+uuid: 3eedb195-d176-4647-a7fc-e6e931fe3231
+langcode: en
+status: true
+dependencies: {  }
+name: landscape_medium
+label: 'Landscape medium'
+effects:
+  c8519647-065d-46f0-aa87-939e6b67ef33:
+    uuid: c8519647-065d-46f0-aa87-939e6b67ef33
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 960
+      height: 540
+      anchor: center-center

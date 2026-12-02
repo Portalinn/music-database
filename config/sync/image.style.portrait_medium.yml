@@ -1,0 +1,15 @@
+uuid: 638a145a-058d-42ea-a6a3-554487008eab
+langcode: en
+status: true
+dependencies: {  }
+name: portrait_medium
+label: 'Portrait medium'
+effects:
+  54f55987-e0f0-43d9-8108-077d22ce4c3b:
+    uuid: 54f55987-e0f0-43d9-8108-077d22ce4c3b
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 800
+      anchor: center-center

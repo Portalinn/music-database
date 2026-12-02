@@ -1,0 +1,15 @@
+uuid: aadf750f-a885-4e77-952b-b6159ba2f9ed
+langcode: en
+status: true
+dependencies: {  }
+name: portrait_small
+label: 'Portrait small'
+effects:
+  5317b8dd-fb74-4948-bff4-0d20cb4749c4:
+    uuid: 5317b8dd-fb74-4948-bff4-0d20cb4749c4
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 300
+      height: 400
+      anchor: center-center

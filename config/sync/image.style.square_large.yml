@@ -1,0 +1,15 @@
+uuid: 2af2a434-b84b-450c-99ad-c15082ddced7
+langcode: en
+status: true
+dependencies: {  }
+name: square_large
+label: 'Square large'
+effects:
+  c72ea656-4e69-40fa-978d-608533e9d292:
+    uuid: c72ea656-4e69-40fa-978d-608533e9d292
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 1000
+      height: 1000
+      anchor: center-center

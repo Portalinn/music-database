@@ -1,0 +1,15 @@
+uuid: 8aecacd0-2a29-4134-98cc-18bac8e559db
+langcode: en
+status: true
+dependencies: {  }
+name: landscape_large
+label: 'Landscape large'
+effects:
+  bd06f046-1fb3-4bd0-8a38-bd56e7e81b53:
+    uuid: bd06f046-1fb3-4bd0-8a38-bd56e7e81b53
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 1920
+      height: 1080
+      anchor: center-center

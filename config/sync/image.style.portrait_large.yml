@@ -1,0 +1,15 @@
+uuid: c4ea73f0-69ad-467e-8a49-269a9ff9a79b
+langcode: en
+status: true
+dependencies: {  }
+name: portrait_large
+label: 'Portrait large'
+effects:
+  f439820c-9ab7-4a39-8e34-9f419fda8c72:
+    uuid: f439820c-9ab7-4a39-8e34-9f419fda8c72
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 900
+      height: 1200
+      anchor: center-center

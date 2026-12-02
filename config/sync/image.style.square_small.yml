@@ -1,0 +1,15 @@
+uuid: 5f218ec9-ef2e-443c-ae24-168215279134
+langcode: en
+status: true
+dependencies: {  }
+name: square_small
+label: 'Square small'
+effects:
+  5e9906b2-df31-4850-ba2d-456dbc9ddc72:
+    uuid: 5e9906b2-df31-4850-ba2d-456dbc9ddc72
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 300
+      height: 300
+      anchor: center-center
