@@ -10,7 +10,7 @@ third_party_settings:
     parent: ''
 name: Song
 type: song
-description: null
+description: 'A song is a single music track, with its length and a link to it on Spotify.'
 help: null
 new_revision: true
 preview_mode: 1

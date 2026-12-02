@@ -22,17 +22,17 @@ content:
     third_party_settings: {  }
   field_length:
     type: duration_widget
-    weight: 121
+    weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
   field_spotify_id:
     type: string_textfield
-    weight: 122
+    weight: 2
     region: content
     settings:
       size: 60
-      placeholder: ''
+      placeholder: 4uLU6hMCjMI75M1A2tKUQC
     third_party_settings: {  }
   path:
     type: path
@@ -49,7 +49,7 @@ content:
     third_party_settings: {  }
   title:
     type: string_textfield
-    weight: -5
+    weight: 0
     region: content
     settings:
       size: 60

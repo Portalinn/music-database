@@ -16,26 +16,14 @@ mode: default
 content:
   field_length:
     type: duration_human_display
-    label: above
+    label: inline
     settings:
       text_length: full
       separator: space
     third_party_settings: {  }
     weight: 101
     region: content
-  field_spotify_id:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {  }
-    weight: 102
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
-    region: content
 hidden:
+  field_spotify_id: true
+  links: true
   search_api_excerpt: true
