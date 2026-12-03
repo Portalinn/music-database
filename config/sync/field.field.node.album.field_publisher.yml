@@ -1,0 +1,29 @@
+uuid: 34825657-766f-4115-afb6-f37d058a77dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_publisher
+    - node.type.album
+    - node.type.publisher
+id: node.album.field_publisher
+field_name: field_publisher
+entity_type: node
+bundle: album
+label: Publisher
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      publisher: publisher
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

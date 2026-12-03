@@ -1,0 +1,29 @@
+uuid: 9b1085f6-546e-4cfc-9392-53541202c252
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_album_image
+    - media.type.image
+    - node.type.album
+id: node.album.field_album_image
+field_name: field_album_image
+entity_type: node
+bundle: album
+label: 'Album image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

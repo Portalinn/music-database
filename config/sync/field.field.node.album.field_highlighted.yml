@@ -1,0 +1,21 @@
+uuid: c771d906-4038-44d0-88c1-0e09ef77c218
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_highlighted
+    - node.type.album
+id: node.album.field_highlighted
+field_name: field_highlighted
+entity_type: node
+bundle: album
+label: Highlighted
+description: 'Show this album as the highlighted album on the front page'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

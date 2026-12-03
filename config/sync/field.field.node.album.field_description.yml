@@ -1,0 +1,22 @@
+uuid: c29dab56-465e-4b72-be1a-98ac760ded20
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.album
+  module:
+    - text
+id: node.album.field_description
+field_name: field_description
+entity_type: node
+bundle: album
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

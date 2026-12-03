@@ -1,0 +1,19 @@
+uuid: e8a97aaf-8b8c-41ff-b729-edc7dde8b471
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_artist
+field_name: field_artist
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,17 @@
+uuid: a8be31a3-7f39-4b54-a1e6-fccaf19ec8cf
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Album
+type: album
+description: 'A music album by an artist, with its songs.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

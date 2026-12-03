@@ -1,0 +1,29 @@
+uuid: dd5d1a09-eea8-4ae5-ac82-ee626b698fc5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_genre
+    - node.type.album
+    - taxonomy.vocabulary.music_genre
+id: node.album.field_genre
+field_name: field_genre
+entity_type: node
+bundle: album
+label: Genre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      music_genre: music_genre
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

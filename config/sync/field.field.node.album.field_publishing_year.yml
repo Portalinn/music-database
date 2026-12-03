@@ -1,0 +1,23 @@
+uuid: c4aa0420-fd5e-459e-a71e-4e1e06074462
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_publishing_year
+    - node.type.album
+id: node.album.field_publishing_year
+field_name: field_publishing_year
+entity_type: node
+bundle: album
+label: 'Publishing year'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1900
+  max: 2100
+  prefix: ''
+  suffix: ''
+field_type: integer

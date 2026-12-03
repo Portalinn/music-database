@@ -1,0 +1,87 @@
+uuid: 277c58c6-4c2e-4ac0-9c38-01595604207e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.album.field_album_image
+    - field.field.node.album.field_artist
+    - field.field.node.album.field_description
+    - field.field.node.album.field_genre
+    - field.field.node.album.field_highlighted
+    - field.field.node.album.field_publisher
+    - field.field.node.album.field_publishing_year
+    - field.field.node.album.field_songs
+    - image.style.square_large
+    - node.type.album
+  module:
+    - media
+    - text
+    - user
+id: node.album.default
+targetEntityType: node
+bundle: album
+mode: default
+content:
+  field_album_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: square_large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_artist:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_genre:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  field_publisher:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_publishing_year:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_songs:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 105
+    region: content
+hidden:
+  field_highlighted: true
+  links: true
+  search_api_excerpt: true
