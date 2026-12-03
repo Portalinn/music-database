@@ -1,0 +1,17 @@
+uuid: 8907fe96-8433-40b7-9127-6bdfbf85c8f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Publisher
+type: publisher
+description: 'A record label or publisher that releases albums.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

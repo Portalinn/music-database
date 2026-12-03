@@ -1,0 +1,21 @@
+uuid: c5565fc5-2d36-4349-8c6d-8daaef938c35
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date_of_creation
+    - node.type.publisher
+  module:
+    - datetime
+id: node.publisher.field_date_of_creation
+field_name: field_date_of_creation
+entity_type: node
+bundle: publisher
+label: 'Date of creation'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

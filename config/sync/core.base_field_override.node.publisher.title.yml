@@ -1,0 +1,18 @@
+uuid: a11029ec-b176-4c6c-b9a0-cd9533ade151
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.publisher
+id: node.publisher.title
+field_name: title
+entity_type: node
+bundle: publisher
+label: Name
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

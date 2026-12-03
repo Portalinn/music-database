@@ -1,0 +1,64 @@
+uuid: 967c94d8-3f54-4931-8164-3a687e19063d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.publisher.field_bio
+    - field.field.node.publisher.field_date_of_creation
+    - field.field.node.publisher.field_logo
+    - field.field.node.publisher.field_website
+    - image.style.square_small
+    - node.type.publisher
+  module:
+    - datetime
+    - link
+    - media
+    - text
+    - user
+id: node.publisher.default
+targetEntityType: node
+bundle: publisher
+mode: default
+content:
+  field_bio:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_date_of_creation:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_logo:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: square_small
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_website:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 104
+    region: content
+hidden:
+  links: true
+  search_api_excerpt: true
