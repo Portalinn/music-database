@@ -1,0 +1,20 @@
+uuid: 24af05c4-e698-4480-81f9-33fe5cb911a6
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+id: node.field_died_disbanded
+field_name: field_died_disbanded
+entity_type: node
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

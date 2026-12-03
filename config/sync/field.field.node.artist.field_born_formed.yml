@@ -1,0 +1,21 @@
+uuid: ca85daf6-6dde-4957-9f0e-77988d014234
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_born_formed
+    - node.type.artist
+  module:
+    - datetime
+id: node.artist.field_born_formed
+field_name: field_born_formed
+entity_type: node
+bundle: artist
+label: 'Born / formed'
+description: 'Birthday, or the date the band was formed'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

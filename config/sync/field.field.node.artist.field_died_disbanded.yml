@@ -1,0 +1,21 @@
+uuid: 6caffe1c-8578-4e11-91b5-730a5978cd63
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_died_disbanded
+    - node.type.artist
+  module:
+    - datetime
+id: node.artist.field_died_disbanded
+field_name: field_died_disbanded
+entity_type: node
+bundle: artist
+label: 'Died / disbanded'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

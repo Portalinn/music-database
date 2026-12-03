@@ -1,0 +1,29 @@
+uuid: 4bd7a2f1-8975-4c2c-ae96-05232cd3a428
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_profile_image
+    - media.type.image
+    - node.type.artist
+id: node.artist.field_profile_image
+field_name: field_profile_image
+entity_type: node
+bundle: artist
+label: 'Profile image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
