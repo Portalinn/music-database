@@ -1,0 +1,23 @@
+uuid: 112fe43f-e66b-46f5-a222-6b2af2656778
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.publisher
+  module:
+    - node
+id: publisher
+label: Publisher
+type: 'canonical_entities:node'
+pattern: '/publishers/[node:title]'
+selection_criteria:
+  6b238408-1358-4228-afa1-ae8a586df4d1:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      publisher: publisher
+selection_logic: and
+weight: -5
+relationships: {  }

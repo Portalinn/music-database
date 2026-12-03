@@ -1,0 +1,23 @@
+uuid: 696424f7-ec86-4b3a-91f0-5b8da997a251
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.album
+  module:
+    - node
+id: album
+label: Album
+type: 'canonical_entities:node'
+pattern: '/albums/[node:title]'
+selection_criteria:
+  5482ea95-0d75-4179-b5c5-c9c56edf443a:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      album: album
+selection_logic: and
+weight: -5
+relationships: {  }

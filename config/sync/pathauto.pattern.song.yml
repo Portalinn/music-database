@@ -1,0 +1,23 @@
+uuid: d5001a00-22e8-4f06-b18d-9172a82e4d6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.song
+  module:
+    - node
+id: song
+label: Song
+type: 'canonical_entities:node'
+pattern: '/songs/[node:title]'
+selection_criteria:
+  0a2a215d-4b2b-4315-ae88-bc2716d768c5:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      song: song
+selection_logic: and
+weight: -5
+relationships: {  }

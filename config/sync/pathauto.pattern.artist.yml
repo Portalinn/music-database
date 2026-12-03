@@ -1,0 +1,23 @@
+uuid: 00dd9586-fb80-452a-b01c-fa6fdd91248b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.artist
+  module:
+    - node
+id: artist
+label: Artist
+type: 'canonical_entities:node'
+pattern: '/artists/[node:title]'
+selection_criteria:
+  b4368163-5056-444c-afe7-2eee2b6f069d:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      artist: artist
+selection_logic: and
+weight: -5
+relationships: {  }
