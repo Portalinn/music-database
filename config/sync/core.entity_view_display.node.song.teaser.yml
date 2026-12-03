@@ -1,0 +1,35 @@
+uuid: d9900430-2e90-413c-8c28-d51f3bdfc34e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.song.field_length
+    - field.field.node.song.field_spotify_id
+    - node.type.song
+  module:
+    - duration_field
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.song.teaser
+targetEntityType: node
+bundle: song
+mode: teaser
+content:
+  field_length:
+    type: duration_human_display
+    label: inline
+    settings:
+      text_length: full
+      separator: space
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  field_spotify_id: true
+  links: true
+  search_api_excerpt: true

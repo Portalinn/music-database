@@ -1,0 +1,50 @@
+uuid: 7c5f1398-b91d-4212-b859-68b8972d0b5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.album.field_album_image
+    - field.field.node.album.field_artist
+    - field.field.node.album.field_description
+    - field.field.node.album.field_genre
+    - field.field.node.album.field_highlighted
+    - field.field.node.album.field_publisher
+    - field.field.node.album.field_publishing_year
+    - field.field.node.album.field_songs
+    - image.style.square_small
+    - node.type.album
+  module:
+    - layout_builder
+    - media
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.album.teaser
+targetEntityType: node
+bundle: album
+mode: teaser
+content:
+  field_album_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: content
+      image_style: square_small
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 102
+    region: content
+hidden:
+  field_artist: true
+  field_description: true
+  field_genre: true
+  field_highlighted: true
+  field_publisher: true
+  field_publishing_year: true
+  field_songs: true
+  links: true
+  search_api_excerpt: true

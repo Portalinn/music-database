@@ -1,0 +1,42 @@
+uuid: 3468dd9a-896c-43bc-8103-73f31f732d4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.publisher.field_bio
+    - field.field.node.publisher.field_date_of_creation
+    - field.field.node.publisher.field_logo
+    - field.field.node.publisher.field_website
+    - image.style.square_small
+    - node.type.publisher
+  module:
+    - layout_builder
+    - media
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.publisher.teaser
+targetEntityType: node
+bundle: publisher
+mode: teaser
+content:
+  field_logo:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: content
+      image_style: square_small
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  field_bio: true
+  field_date_of_creation: true
+  field_website: true
+  links: true
+  search_api_excerpt: true
