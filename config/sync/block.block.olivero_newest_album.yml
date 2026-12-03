@@ -1,0 +1,29 @@
+uuid: e79ef5f3-24ff-47b4-a4b0-f4a93db47461
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.front_page_albums
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_newest_album
+theme: olivero
+region: content
+weight: 2
+provider: null
+plugin: 'views_block:front_page_albums-block_1'
+settings:
+  id: 'views_block:front_page_albums-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

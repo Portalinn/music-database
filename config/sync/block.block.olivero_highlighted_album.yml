@@ -1,0 +1,29 @@
+uuid: 80080786-ad4c-426e-bcb4-4f2c4114668b
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.front_page_albums
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_highlighted_album
+theme: olivero
+region: content
+weight: 1
+provider: null
+plugin: 'views_block:front_page_albums-block_2'
+settings:
+  id: 'views_block:front_page_albums-block_2'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
