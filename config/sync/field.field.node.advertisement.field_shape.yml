@@ -1,0 +1,21 @@
+uuid: e2976875-b3ca-4c8a-8b6f-1884842f40b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_shape
+    - node.type.advertisement
+  module:
+    - options
+id: node.advertisement.field_shape
+field_name: field_shape
+entity_type: node
+bundle: advertisement
+label: Shape
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

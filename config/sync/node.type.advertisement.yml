@@ -1,0 +1,17 @@
+uuid: 23ee86de-6347-489b-95b2-ac680e3902b9
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Advertisement
+type: advertisement
+description: 'An ad shown on the site, with an image, a shape and a link.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

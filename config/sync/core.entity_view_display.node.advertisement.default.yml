@@ -1,0 +1,46 @@
+uuid: 7afa9d14-d9fc-48ec-901c-b11d22bec189
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.advertisement.field_ad_image
+    - field.field.node.advertisement.field_link
+    - field.field.node.advertisement.field_shape
+    - image.style.landscape_medium
+    - node.type.advertisement
+  module:
+    - link
+    - media
+    - user
+id: node.advertisement.default
+targetEntityType: node
+bundle: advertisement
+mode: default
+content:
+  field_ad_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: landscape_medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 103
+    region: content
+hidden:
+  field_shape: true
+  links: true
+  search_api_excerpt: true
