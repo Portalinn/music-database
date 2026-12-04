@@ -1,0 +1,14 @@
+uuid: 7385f5e2-5e6a-485d-b0b2-d5a6c3119986
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.content_writer
+  module:
+    - user
+id: user_remove_role_action.content_writer
+label: 'Remove the Content writer role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: content_writer
