@@ -3,10 +3,19 @@ langcode: en
 status: true
 dependencies:
   config:
+    - media.type.image
+    - node.type.advertisement
+    - node.type.album
+    - node.type.artist
+    - node.type.publisher
+    - node.type.song
     - taxonomy.vocabulary.tags
+    - workflows.workflow.editorial
   module:
+    - content_moderation
     - contextual
     - file
+    - media
     - navigation
     - node
     - path
@@ -25,11 +34,36 @@ permissions:
   - 'access files overview'
   - 'access navigation'
   - 'administer url aliases'
+  - 'create advertisement content'
+  - 'create album content'
+  - 'create artist content'
+  - 'create image media'
+  - 'create publisher content'
+  - 'create song content'
   - 'create terms in tags'
   - 'create url aliases'
+  - 'delete any advertisement content'
+  - 'delete any album content'
+  - 'delete any artist content'
+  - 'delete any publisher content'
+  - 'delete any song content'
   - 'delete own files'
+  - 'edit any advertisement content'
+  - 'edit any album content'
+  - 'edit any artist content'
+  - 'edit any publisher content'
+  - 'edit any song content'
+  - 'edit own advertisement content'
+  - 'edit own album content'
+  - 'edit own artist content'
+  - 'edit own publisher content'
+  - 'edit own song content'
   - 'edit terms in tags'
   - 'revert all revisions'
+  - 'use editorial transition archive'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition publish'
   - 'view all revisions'
+  - 'view latest version'
   - 'view own unpublished content'
   - 'view the administration theme'

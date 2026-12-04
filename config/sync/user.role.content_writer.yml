@@ -1,0 +1,36 @@
+uuid: 4373959a-dfa7-4b19-81d1-b391e33441fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.image
+    - node.type.advertisement
+    - node.type.album
+    - node.type.artist
+    - node.type.publisher
+    - node.type.song
+    - workflows.workflow.editorial
+  module:
+    - content_moderation
+    - media
+    - node
+id: content_writer
+label: 'Content writer'
+weight: 4
+is_admin: false
+permissions:
+  - 'access content overview'
+  - 'create advertisement content'
+  - 'create album content'
+  - 'create artist content'
+  - 'create image media'
+  - 'create publisher content'
+  - 'create song content'
+  - 'edit own advertisement content'
+  - 'edit own album content'
+  - 'edit own artist content'
+  - 'edit own publisher content'
+  - 'edit own song content'
+  - 'use editorial transition create_new_draft'
+  - 'view latest version'
+  - 'view own unpublished content'
