@@ -1,0 +1,15 @@
+uuid: f7e14bb1-fda4-4b3e-a301-d917d51973b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: database_server
+name: 'Database server'
+description: ''
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 1
+  matching: words
+  phrase: bigram

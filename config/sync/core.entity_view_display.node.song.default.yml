@@ -14,6 +14,11 @@ targetEntityType: node
 bundle: song
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_length:
     type: duration_human_display
     label: inline
