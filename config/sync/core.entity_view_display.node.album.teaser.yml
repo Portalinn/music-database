@@ -7,11 +7,13 @@ dependencies:
     - field.field.node.album.field_album_image
     - field.field.node.album.field_artist
     - field.field.node.album.field_description
+    - field.field.node.album.field_discogs_id
     - field.field.node.album.field_genre
     - field.field.node.album.field_highlighted
     - field.field.node.album.field_publisher
     - field.field.node.album.field_publishing_year
     - field.field.node.album.field_songs
+    - field.field.node.album.field_spotify_id
     - image.style.square_small
     - node.type.album
   module:
@@ -39,12 +41,15 @@ content:
     weight: 102
     region: content
 hidden:
+  content_moderation_control: true
   field_artist: true
   field_description: true
+  field_discogs_id: true
   field_genre: true
   field_highlighted: true
   field_publisher: true
   field_publishing_year: true
   field_songs: true
+  field_spotify_id: true
   links: true
   search_api_excerpt: true

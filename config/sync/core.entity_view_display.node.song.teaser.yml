@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
+    - field.field.node.song.field_discogs_id
     - field.field.node.song.field_length
     - field.field.node.song.field_spotify_id
     - node.type.song
@@ -30,6 +31,8 @@ content:
     weight: 101
     region: content
 hidden:
+  content_moderation_control: true
+  field_discogs_id: true
   field_spotify_id: true
   links: true
   search_api_excerpt: true

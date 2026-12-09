@@ -1,0 +1,34 @@
+# Which node field each value from the lookup services goes into.
+# mapping.<type>.bundle is the content type; every other key is a key from the
+# details array (see MusicLookupInterface) and its value is a field machine name.
+# An empty value means "don't save this one".
+publish_imported: true
+mapping:
+  artist:
+    bundle: artist
+    title: title
+    description: field_bio
+    image: field_profile_image
+    website: field_website
+    members: field_members
+    genres: ''
+    spotify_id: field_spotify_id
+    discogs_id: field_discogs_id
+  album:
+    bundle: album
+    title: title
+    description: field_description
+    image: field_album_image
+    year: field_publishing_year
+    genres: field_genre
+    label: field_publisher
+    artist: field_artist
+    tracks: field_songs
+    spotify_id: field_spotify_id
+    discogs_id: field_discogs_id
+  track:
+    bundle: song
+    title: title
+    duration: field_length
+    spotify_id: field_spotify_id
+    discogs_id: field_discogs_id

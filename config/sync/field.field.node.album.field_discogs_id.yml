@@ -1,0 +1,19 @@
+uuid: 038fefd6-0ccd-4ad5-b08f-9f2cc84dc243
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_discogs_id
+    - node.type.album
+id: node.album.field_discogs_id
+field_name: field_discogs_id
+entity_type: node
+bundle: album
+label: 'Discogs ID'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
