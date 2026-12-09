@@ -8,8 +8,10 @@ dependencies:
     - field.field.node.artist.field_bio
     - field.field.node.artist.field_born_formed
     - field.field.node.artist.field_died_disbanded
+    - field.field.node.artist.field_discogs_id
     - field.field.node.artist.field_members
     - field.field.node.artist.field_profile_image
+    - field.field.node.artist.field_spotify_id
     - field.field.node.artist.field_website
     - image.style.square_small
     - node.type.artist
@@ -38,11 +40,14 @@ content:
     weight: 103
     region: content
 hidden:
+  content_moderation_control: true
   field_additional_images: true
   field_bio: true
   field_born_formed: true
   field_died_disbanded: true
+  field_discogs_id: true
   field_members: true
+  field_spotify_id: true
   field_website: true
   links: true
   search_api_excerpt: true

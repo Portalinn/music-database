@@ -25,3 +25,9 @@ $settings['config_exclude_modules'] = ['devel', 'stage_file_proxy'];
 $settings['trusted_host_patterns'] = [
   '^.+\.ddev\.site$',
 ];
+
+// API keys live in settings.secrets.php, which git ignores (the repo is public).
+// Copy settings.secrets.example.php to settings.secrets.php and fill it in.
+if (file_exists(__DIR__ . '/settings.secrets.php')) {
+  include __DIR__ . '/settings.secrets.php';
+}

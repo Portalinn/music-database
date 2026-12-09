@@ -1,0 +1,5 @@
+name: 'Discogs Lookup'
+type: module
+description: 'Looks up artists, albums and songs on Discogs for Music Search.'
+core_version_requirement: ^10 || ^11
+package: Music

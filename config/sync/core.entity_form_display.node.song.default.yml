@@ -3,10 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.node.song.field_discogs_id
     - field.field.node.song.field_length
     - field.field.node.song.field_spotify_id
     - node.type.song
+    - workflows.workflow.editorial
   module:
+    - content_moderation
     - duration_field
     - path
 id: node.song.default
@@ -19,6 +22,14 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_discogs_id:
+    type: string_textfield
+    weight: 50
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_length:
     type: duration_widget

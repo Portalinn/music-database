@@ -1,0 +1,4 @@
+services:
+  discogs_lookup.service:
+    class: Drupal\discogs_lookup\DiscogsLookupService
+    arguments: ['@http_client', '@config.factory', '@logger.factory']
