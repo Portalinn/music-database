@@ -29,12 +29,13 @@ music_search.search:
 #   requirements:
 #     _permission: 'use music search'
 
-# Field mapping settings (B1). Also add "configure: music_search.settings"
-# back to music_search.info.yml when this route is enabled.
-# music_search.settings:
-#   path: '/admin/config/services/music-search'
-#   defaults:
-#     _form: '\Drupal\music_search\Form\MusicSearchSettingsForm'
-#     _title: 'Music search settings'
-#   requirements:
-#     _permission: 'administer site configuration'
+# Provider credentials and field mapping (B1).
+music_search.settings:
+  path: '/admin/config/services/music-search'
+  defaults:
+    _form: '\Drupal\music_search\Form\MusicSearchSettingsForm'
+    _title: 'Tónlistarleit – stillingar'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
