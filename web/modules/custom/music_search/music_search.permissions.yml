@@ -1,0 +1,3 @@
+use music search:
+  title: 'Use music search'
+  description: 'Search Spotify and Discogs and import the results as content.'

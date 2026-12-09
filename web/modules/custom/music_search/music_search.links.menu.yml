@@ -1,0 +1,6 @@
+music_search.search:
+  title: 'Music search'
+  description: 'Import artists, albums and songs from Spotify and Discogs.'
+  route_name: music_search.search
+  parent: system.admin_content
+  weight: 10
