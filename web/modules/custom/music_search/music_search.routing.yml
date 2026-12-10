@@ -7,18 +7,18 @@ music_search.search:
   requirements:
     _permission: 'use music search'
 
+# JSON suggestions for the search field. {type} is artist, album or track.
+music_search.autocomplete:
+  path: '/admin/content/music-search/autocomplete/{type}'
+  defaults:
+    _controller: '\Drupal\music_search\Controller\AutocompleteController::handle'
+  requirements:
+    _permission: 'use music search'
+    type: 'artist|album|track'
+
 # The routes below point at classes that don't exist yet. Drupal refuses to
 # rebuild routes for missing classes, so uncomment each one together with
 # the class it needs.
-
-# JSON suggestions for the search field. {type} is artist, album or track (A4).
-# music_search.autocomplete:
-#   path: '/admin/content/music-search/autocomplete/{type}'
-#   defaults:
-#     _controller: '\Drupal\music_search\Controller\AutocompleteController::handle'
-#   requirements:
-#     _permission: 'use music search'
-#     type: 'artist|album|track'
 
 # Choose per field whether the value comes from Spotify or Discogs (B4).
 # music_search.pick:
