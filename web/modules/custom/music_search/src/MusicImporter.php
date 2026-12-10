@@ -238,13 +238,14 @@ class MusicImporter {
   /**
    * Works out which provider an ID is from and returns it as an $ids array.
    *
-   * Discogs IDs are only digits. Spotify IDs are 22 letters and digits.
+   * Discogs IDs are digits, optionally followed by a colon and track position.
+   * Spotify IDs are 22 letters and digits.
    */
   protected function idsFrom(?string $id): array {
     if (!$id) {
       return [];
     }
-    return ctype_digit($id) ? ['discogs' => $id] : ['spotify' => $id];
+    return preg_match('/^[1-9][0-9]*(?::.+)?$/D', $id) ? ['discogs' => $id] : ['spotify' => $id];
   }
 
   /**
