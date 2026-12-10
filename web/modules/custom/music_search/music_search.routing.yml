@@ -1,0 +1,40 @@
+# The page where the user starts: pick a type and search.
+music_search.search:
+  path: '/admin/content/music-search'
+  defaults:
+    _form: '\Drupal\music_search\Form\SearchForm'
+    _title: 'Music search'
+  requirements:
+    _permission: 'use music search'
+
+# JSON suggestions for the search field. {type} is artist, album or track.
+music_search.autocomplete:
+  path: '/admin/content/music-search/autocomplete/{type}'
+  defaults:
+    _controller: '\Drupal\music_search\Controller\AutocompleteController::handle'
+  requirements:
+    _permission: 'use music search'
+    type: 'artist|album|track'
+
+# The routes below point at classes that don't exist yet. Drupal refuses to
+# rebuild routes for missing classes, so uncomment each one together with
+# the class it needs.
+
+# Choose per field whether the value comes from Spotify or Discogs (B4).
+# music_search.pick:
+#   path: '/admin/content/music-search/pick'
+#   defaults:
+#     _form: '\Drupal\music_search\Form\FieldPickerForm'
+#     _title: 'Choose values'
+#   requirements:
+#     _permission: 'use music search'
+
+# Field mapping settings (B1). Also add "configure: music_search.settings"
+# back to music_search.info.yml when this route is enabled.
+# music_search.settings:
+#   path: '/admin/config/services/music-search'
+#   defaults:
+#     _form: '\Drupal\music_search\Form\MusicSearchSettingsForm'
+#     _title: 'Music search settings'
+#   requirements:
+#     _permission: 'administer site configuration'

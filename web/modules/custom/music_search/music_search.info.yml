@@ -1,0 +1,11 @@
+name: 'Music Search'
+type: module
+description: 'Search Spotify and Discogs and save artists, albums and songs as nodes.'
+core_version_requirement: ^10.3 || ^11
+package: Music
+dependencies:
+  - drupal:node
+  - drupal:media
+  - drupal:taxonomy
+  - spotify_lookup:spotify_lookup
+  - discogs_lookup:discogs_lookup

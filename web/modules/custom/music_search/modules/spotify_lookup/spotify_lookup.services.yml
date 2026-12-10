@@ -1,0 +1,4 @@
+services:
+  spotify_lookup.service:
+    class: Drupal\spotify_lookup\SpotifyLookupService
+    arguments: ['@http_client', '@config.factory', '@cache.default', '@logger.factory']

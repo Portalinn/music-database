@@ -1,0 +1,4 @@
+# Leave these empty here. Put the real values in settings.secrets.php or the
+# settings form, never in git.
+client_id: ''
+client_secret: ''

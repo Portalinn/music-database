@@ -1,0 +1,7 @@
+services:
+  music_search.service:
+    class: Drupal\music_search\MusicSearchService
+    arguments: ['@spotify_lookup.service', '@discogs_lookup.service']
+  music_search.importer:
+    class: Drupal\music_search\MusicImporter
+    arguments: ['@entity_type.manager', '@config.factory', '@file_system', '@http_client', '@logger.factory']
