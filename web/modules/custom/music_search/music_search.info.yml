@@ -9,3 +9,4 @@ dependencies:
   - drupal:taxonomy
   - spotify_lookup:spotify_lookup
   - discogs_lookup:discogs_lookup
+configure: music_search.settings

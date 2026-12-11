@@ -21,20 +21,23 @@ music_search.autocomplete:
 # the class it needs.
 
 # Choose per field whether the value comes from Spotify or Discogs (B4).
-# music_search.pick:
-#   path: '/admin/content/music-search/pick'
-#   defaults:
-#     _form: '\Drupal\music_search\Form\FieldPickerForm'
-#     _title: 'Choose values'
-#   requirements:
-#     _permission: 'use music search'
+music_search.pick:
+  path: '/admin/content/music-search/pick'
+  defaults:
+    _form: '\Drupal\music_search\Form\FieldPickerForm'
+    _title: 'Velja tónlistarupplýsingar'
+  requirements:
+    _permission: 'use music search'
+  options:
+    _admin_route: TRUE
 
-# Field mapping settings (B1). Also add "configure: music_search.settings"
-# back to music_search.info.yml when this route is enabled.
-# music_search.settings:
-#   path: '/admin/config/services/music-search'
-#   defaults:
-#     _form: '\Drupal\music_search\Form\MusicSearchSettingsForm'
-#     _title: 'Music search settings'
-#   requirements:
-#     _permission: 'administer site configuration'
+# Provider credentials and field mapping (B1).
+music_search.settings:
+  path: '/admin/config/services/music-search'
+  defaults:
+    _form: '\Drupal\music_search\Form\MusicSearchSettingsForm'
+    _title: 'Tónlistarleit – stillingar'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE

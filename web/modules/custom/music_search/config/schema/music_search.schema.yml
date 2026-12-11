@@ -1,0 +1,98 @@
+music_search.settings:
+  type: config_object
+  label: Music Search settings
+  mapping:
+    publish_imported:
+      type: boolean
+      label: Publish imported content
+    mapping:
+      type: mapping
+      label: Field mapping
+      mapping:
+        artist:
+          type: mapping
+          label: Artist fields
+          mapping:
+            bundle:
+              type: string
+              label: bundle
+            title:
+              type: string
+              label: title
+            description:
+              type: string
+              label: description
+            image:
+              type: string
+              label: image
+            website:
+              type: string
+              label: website
+            members:
+              type: string
+              label: members
+            genres:
+              type: string
+              label: genres
+            spotify_id:
+              type: string
+              label: spotify_id
+            discogs_id:
+              type: string
+              label: discogs_id
+        album:
+          type: mapping
+          label: Album fields
+          mapping:
+            bundle:
+              type: string
+              label: bundle
+            title:
+              type: string
+              label: title
+            description:
+              type: string
+              label: description
+            image:
+              type: string
+              label: image
+            year:
+              type: string
+              label: year
+            genres:
+              type: string
+              label: genres
+            label:
+              type: string
+              label: label
+            artist:
+              type: string
+              label: artist
+            tracks:
+              type: string
+              label: tracks
+            spotify_id:
+              type: string
+              label: spotify_id
+            discogs_id:
+              type: string
+              label: discogs_id
+        track:
+          type: mapping
+          label: Track fields
+          mapping:
+            bundle:
+              type: string
+              label: bundle
+            title:
+              type: string
+              label: title
+            duration:
+              type: string
+              label: duration
+            spotify_id:
+              type: string
+              label: spotify_id
+            discogs_id:
+              type: string
+              label: discogs_id
