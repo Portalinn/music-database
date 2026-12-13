@@ -103,7 +103,7 @@ class FieldPickerForm extends FormBase {
       '#type' => 'select', '#title' => $this->t('Samsvarandi færsla hjá @provider', ['@provider' => ucfirst($other)]),
       '#options' => ['' => $this->t('— Nota aðeins upphaflegu veituna —')] + $form_state->get('match_options'),
       '#default_value' => $form_state->get('other_id') ?? '',
-      '#description' => $this->t('Veldu sjálfur rétta færslu. Nöfn geta verið lík þótt um ólíkar útgáfur sé að ræða.'),
+      '#description' => $this->t('Veldu samsvarandi færslu og ýttu síðan á Sækja samanburð. Athugaðu flytjanda, útgáfuár og útgáfu; lík nöfn þýða ekki alltaf sömu færslu.'),
     ];
     $form['load'] = [
       '#type' => 'submit', '#value' => $this->t('Sækja samanburð'),
@@ -114,6 +114,12 @@ class FieldPickerForm extends FormBase {
       $details[$other] = $secondary;
     }
     $form_state->set('provider_details', $details);
+    $form['comparison_help'] = [
+      '#type' => 'item',
+      '#plain_text' => $secondary
+        ? $this->t('Samanburðurinn er tilbúinn. Veldu hvaða veitu á að nota fyrir hvern reit og ýttu svo á Vista. Strik merkir að upplýsingar vanti hjá veitunni.')
+        : $this->t('Til að sjá gögn frá báðum veitum skaltu velja samsvarandi færslu hér fyrir ofan og ýta á Sækja samanburð. Þú getur líka vistað aðeins gögn frá upphaflegu veitunni.'),
+    ];
     $form['comparison'] = [
       '#type' => 'table', '#header' => [$this->t('Reitur'), 'Spotify', 'Discogs', $this->t('Nota')],
       '#empty' => $this->t('Engar upplýsingar fundust.'),
@@ -124,6 +130,18 @@ class FieldPickerForm extends FormBase {
       foreach (['spotify', 'discogs'] as $provider) {
         $value = $details[$provider][$field] ?? NULL;
         $form['comparison'][$field][$provider] = ['#plain_text' => $this->preview($value) ?: '—'];
+        if ($field === 'image' && is_string($value) && filter_var($value, FILTER_VALIDATE_URL) && parse_url($value, PHP_URL_SCHEME) === 'https') {
+          $form['comparison'][$field][$provider] = [
+            '#theme' => 'image',
+            '#uri' => $value,
+            '#alt' => $this->t('Mynd af @title frá @provider', ['@title' => $details[$provider]['title'], '@provider' => ucfirst($provider)]),
+            '#attributes' => [
+              'style' => 'max-width: 160px; max-height: 160px; width: auto; height: auto;',
+              'loading' => 'lazy',
+              'referrerpolicy' => 'no-referrer',
+            ],
+          ];
+        }
         if ($this->hasValue($value)) {
           $options[$provider] = ucfirst($provider);
         }
