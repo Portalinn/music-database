@@ -3,7 +3,7 @@ music_search.search:
   path: '/admin/content/music-search'
   defaults:
     _form: '\Drupal\music_search\Form\SearchForm'
-    _title: 'Music search'
+    _title: 'Tónlistarleit – sækja gögn'
   requirements:
     _permission: 'use music search'
 
@@ -15,10 +15,6 @@ music_search.autocomplete:
   requirements:
     _permission: 'use music search'
     type: 'artist|album|track'
-
-# The routes below point at classes that don't exist yet. Drupal refuses to
-# rebuild routes for missing classes, so uncomment each one together with
-# the class it needs.
 
 # Choose per field whether the value comes from Spotify or Discogs (B4).
 music_search.pick:

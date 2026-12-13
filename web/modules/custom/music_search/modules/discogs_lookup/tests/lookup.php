@@ -27,7 +27,10 @@ function expectDiscogs(bool $condition, string $message): void {
 function discogsFixture(array $responses, array &$history, string $token = 'test-token'): DiscogsLookupService {
   $storage = new MemoryStorage();
   $storage->write('discogs_lookup.settings', ['token' => $token]);
-  $factory = new ConfigFactory($storage, new EventDispatcher(), \Drupal::service('config.typed'));
+  $factory = new class($storage, new EventDispatcher(), \Drupal::service('config.typed')) extends ConfigFactory {
+    // Test fixtures must not inherit the real site's settings.php secrets.
+    public function get($name) { return $this->getEditable($name); }
+  };
   $stack = HandlerStack::create(new MockHandler($responses));
   $stack->push(Middleware::history($history));
   return new DiscogsLookupService(new Client(['handler' => $stack]), $factory, \Drupal::service('logger.factory'), new MemoryBackend(\Drupal::time()));
