@@ -1,0 +1,5 @@
+music_search.content_tab:
+  title: 'Tónlistarleit – sækja gögn'
+  route_name: music_search.search
+  base_route: system.admin_content
+  weight: 20

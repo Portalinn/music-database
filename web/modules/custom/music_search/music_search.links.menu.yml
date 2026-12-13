@@ -1,5 +1,5 @@
 music_search.search:
-  title: 'Music search'
+  title: 'Tónlistarleit – sækja gögn'
   description: 'Import artists, albums and songs from Spotify and Discogs.'
   route_name: music_search.search
   parent: system.admin_content
