@@ -5,99 +5,124 @@ namespace Drupal\music_search\Form;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
+use Drupal\music_search\MusicSearchService;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * The music search page: choose a type, type a name, pick a suggestion.
+ * Searches either provider and lets the user choose a result before import.
  */
 class SearchForm extends FormBase {
 
-  /**
-   * {@inheritdoc}
-   */
+  public function __construct(protected MusicSearchService $musicSearch) {}
+
+  public static function create(ContainerInterface $container) {
+    return new static($container->get('music_search.service'));
+  }
+
   public function getFormId() {
     return 'music_search_search_form';
   }
 
-  /**
-   * {@inheritdoc}
-   */
+  private function ready(string $provider): bool {
+    return match ($provider) {
+      'spotify' => (bool) ($this->config('spotify_lookup.settings')->get('client_id') && $this->config('spotify_lookup.settings')->get('client_secret')),
+      'discogs' => (bool) $this->config('discogs_lookup.settings')->get('token'),
+      default => FALSE,
+    };
+  }
+
+  private function searchKey(FormStateInterface $state): array {
+    return [
+      (string) $state->getValue('provider'),
+      (string) $state->getValue('type'),
+      trim((string) $state->getValue('query')),
+    ];
+  }
+
   public function buildForm(array $form, FormStateInterface $form_state) {
-    $type = $form_state->getValue('type') ?: 'artist';
-
+    $form['intro'] = ['#markup' => '<p>' . $this->t('Leitaðu hjá Spotify eða Discogs. Veldu niðurstöðu og berðu síðan saman upplýsingar áður en þú vistar. Þessi leit sækir ný gögn; almenna leitin á forsíðunni leitar aðeins í vistuðu efni.') . '</p>'];
+    foreach (['spotify' => 'Spotify', 'discogs' => 'Discogs'] as $provider => $label) {
+      if (!$this->ready($provider)) {
+        $form[$provider . '_notice'] = ['#markup' => '<p><strong>' . $this->t('@provider-tenging er ekki stillt. Skrá þarf API-lykla á stillingasíðu tónlistarleitar áður en hægt er að nota hana.', ['@provider' => $label]) . '</strong></p>'];
+      }
+    }
+    if ($this->currentUser()->hasPermission('administer site configuration')) {
+      $form['settings'] = ['#type' => 'link', '#title' => $this->t('Opna API-stillingar og reitatengingar'), '#url' => Url::fromRoute('music_search.settings')];
+    }
+    $form['provider'] = [
+      '#type' => 'radios', '#title' => $this->t('Leita hjá'),
+      '#options' => ['spotify' => 'Spotify', 'discogs' => 'Discogs'],
+      '#default_value' => $this->ready('spotify') ? 'spotify' : 'discogs', '#required' => TRUE,
+    ];
     $form['type'] = [
-      '#type' => 'radios',
-      '#title' => $this->t('What are you looking for?'),
-      '#options' => [
-        'artist' => $this->t('Artist'),
-        'album' => $this->t('Album'),
-        'track' => $this->t('Song'),
-      ],
-      '#default_value' => $type,
-      // The autocomplete URL contains the type, so the search field has to be
-      // rebuilt when the type changes.
-      '#ajax' => [
-        'callback' => '::updateSearchField',
-        'wrapper' => 'music-search-query',
-      ],
+      '#type' => 'radios', '#title' => $this->t('Hvað viltu finna?'),
+      '#options' => ['artist' => $this->t('Flytjanda'), 'album' => $this->t('Plötu'), 'track' => $this->t('Lag')],
+      '#default_value' => 'artist', '#required' => TRUE,
     ];
-
     $form['query'] = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Search Spotify'),
-      '#description' => $this->t('Start typing and pick one of the suggestions.'),
-      '#required' => TRUE,
-      '#autocomplete_route_name' => 'music_search.autocomplete',
-      '#autocomplete_route_parameters' => ['type' => $type],
-      '#prefix' => '<div id="music-search-query">',
-      '#suffix' => '</div>',
+      '#type' => 'textfield', '#title' => $this->t('Leitarorð'), '#required' => TRUE,
+      '#description' => $this->t('Skrifaðu heiti eða nafn og ýttu á Leita. Fyrir lag á Discogs skaltu byrja á lagatitlinum.'),
     ];
-
-    $form['actions'] = ['#type' => 'actions'];
-    $form['actions']['submit'] = [
-      '#type' => 'submit',
-      '#value' => $this->t('Next'),
+    $form['search'] = [
+      '#type' => 'submit', '#name' => 'search_music', '#value' => $this->t('Leita'),
+      '#submit' => ['::searchResults'], '#limit_validation_errors' => [['provider'], ['type'], ['query']],
     ];
-
+    $results = $form_state->get('search_results') ?? [];
+    if ($results) {
+      $options = [];
+      foreach ($results as $id => $result) {
+        $options[$id] = $result['title'] . (!empty($result['subtitle']) ? ' — ' . $result['subtitle'] : '');
+      }
+      $form['result'] = [
+        '#type' => 'select', '#title' => $this->t('Leitarniðurstöður'),
+        '#options' => $options, '#empty_option' => $this->t('— Veldu rétta niðurstöðu —'),
+        '#description' => $this->t('Athugaðu flytjanda og útgáfu. Ef þú breytir leitinni þarftu að ýta aftur á Leita.'),
+      ];
+      $form['next'] = ['#type' => 'submit', '#name' => 'pick_music', '#value' => $this->t('Velja upplýsingar')];
+    }
     return $form;
   }
 
-  /**
-   * AJAX callback: returns the rebuilt search field.
-   */
-  public function updateSearchField(array &$form, FormStateInterface $form_state) {
-    return $form['query'];
-  }
-
-  /**
-   * {@inheritdoc}
-   */
   public function validateForm(array &$form, FormStateInterface $form_state) {
-    // Only the AJAX call from the radios has no "Next" click; skip it.
-    if ($form_state->getTriggeringElement()['#type'] != 'submit') {
-      return;
+    [$provider, $type, $query] = $this->searchKey($form_state);
+    if (!$this->ready($provider)) {
+      $form_state->setErrorByName('provider', $this->t('API-lykla vantar fyrir valda veitu. Skráðu þá í stillingum eða veldu hina veituna.'));
     }
-    // A picked suggestion looks like "spotify:4Z8W4fKeB5YxbusRsdQVPb".
-    $value = trim((string) $form_state->getValue('query'));
-    if (!preg_match('/^(spotify|discogs):([A-Za-z0-9]+)$/', $value)) {
-      $form_state->setErrorByName('query', $this->t('Please pick one of the suggestions from the list.'));
+    if (mb_strlen($query) < 2) {
+      $form_state->setErrorByName('query', $this->t('Skrifaðu að minnsta kosti tvo stafi.'));
+    }
+    if (($form_state->getTriggeringElement()['#name'] ?? '') === 'pick_music') {
+      if ($this->searchKey($form_state) !== $form_state->get('search_key')) {
+        $form_state->setErrorByName('query', $this->t('Leitin hefur breyst. Ýttu aftur á Leita og veldu niðurstöðu.'));
+      }
+      if (!isset(($form_state->get('search_results') ?? [])[$form_state->getValue('result') ?? ''])) {
+        $form_state->setErrorByName('result', $this->t('Veldu niðurstöðu úr listanum áður en þú heldur áfram.'));
+      }
     }
   }
 
-  /**
-   * {@inheritdoc}
-   */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
-    [$provider, $id] = explode(':', trim($form_state->getValue('query')), 2);
+  public function searchResults(array &$form, FormStateInterface $form_state): void {
+    [$provider, $type, $query] = $this->searchKey($form_state);
+    $results = [];
+    foreach ($this->musicSearch->search($query, $type, $provider) as $result) {
+      $results[(string) $result['id']] = $result;
+    }
+    $form_state->set('search_results', $results)->set('search_key', $this->searchKey($form_state));
+    // Do not carry a selection from the previous search into the new results.
+    $input = $form_state->getUserInput();
+    unset($input['result']);
+    $form_state->setUserInput($input)->setValue('result', '')->setRebuild();
+    if (!$results) {
+      $this->messenger()->addWarning($this->t('Engar niðurstöður fengust frá @provider. Prófaðu önnur leitarorð. Ef ekkert finnst heldur skaltu athuga tengingu og API-lykla; veitan gæti líka takmarkað beiðnir.', ['@provider' => ucfirst($provider)]));
+    }
+  }
 
-    // The picker route (B4) is not enabled until FieldPickerForm exists, so
-    // the URL is built from the path instead of the route name.
-    $form_state->setRedirectUrl(Url::fromUserInput('/admin/content/music-search/pick', [
-      'query' => [
-        'provider' => $provider,
-        'id' => $id,
-        'type' => $form_state->getValue('type'),
-      ],
-    ]));
+  public function submitForm(array &$form, FormStateInterface $form_state) {
+    $form_state->setRedirect('music_search.pick', [], ['query' => [
+      'provider' => $form_state->getValue('provider'),
+      'id' => (string) $form_state->getValue('result'),
+      'type' => $form_state->getValue('type'),
+    ]]);
   }
 
 }

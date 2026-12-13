@@ -298,7 +298,7 @@ class DiscogsLookupService implements MusicLookupInterface {
     $normalize = fn($text) => trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($text)));
     $title = $normalize($title);
     $query = $normalize($query);
-    return $title !== '' && ($title === $query || str_contains($title, $query) || str_contains($query, $title));
+    return $title !== '' && ($title === $query || str_contains($title, $query));
   }
 
 }

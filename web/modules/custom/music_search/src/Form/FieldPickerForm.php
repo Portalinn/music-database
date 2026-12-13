@@ -92,6 +92,13 @@ class FieldPickerForm extends FormBase {
     $other = $form_state->get('other_provider');
     $form['intro'] = ['#plain_text' => $this->t('Veldu hvaða gögn á að vista frá hvorri veitu. Upplýsingar eru ekki vistaðar fyrr en þú ýtir á Vista.')];
     $form['selected'] = ['#type' => 'item', '#title' => $this->t('Valin niðurstaða'), '#plain_text' => ucfirst($primary['provider']) . ': ' . $primary['title']];
+    $other_ready = $other === 'spotify'
+      ? ($this->config('spotify_lookup.settings')->get('client_id') && $this->config('spotify_lookup.settings')->get('client_secret'))
+      : $this->config('discogs_lookup.settings')->get('token');
+    if (!$other_ready) {
+      $form['comparison_notice'] = ['#markup' => '<p><strong>' . $this->t('API-lykla vantar fyrir @provider. Þú getur vistað gögn frá upphaflegu veitunni, en samanburður verður ekki aðgengilegur fyrr en tengingin er stillt.', ['@provider' => ucfirst($other)]) . '</strong></p>'];
+    }
+
     $form['other_id'] = [
       '#type' => 'select', '#title' => $this->t('Samsvarandi færsla hjá @provider', ['@provider' => ucfirst($other)]),
       '#options' => ['' => $this->t('— Nota aðeins upphaflegu veituna —')] + $form_state->get('match_options'),
