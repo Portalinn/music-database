@@ -32,9 +32,10 @@ web/sites/*/settings.production.php
 web/sites/*/settings.staging.php
 
 # Ignore paths that contain user-generated content.
-web/sites/*/files
+# Uploaded files are ignored, except the content images the site ships with.
+web/sites/*/files/*
+!/web/sites/default/files/2026-12/
 web/sites/*/private
-files
 private
 tmp
 .editorconfig

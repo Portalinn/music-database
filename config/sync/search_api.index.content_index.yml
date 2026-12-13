@@ -25,7 +25,12 @@ field_settings:
     configuration:
       roles:
         - anonymous
-      view_mode: {  }
+      view_mode:
+        'entity:node':
+          album: default
+          artist: default
+          publisher: default
+          song: default
   status:
     label: Boolean
     datasource_id: 'entity:node'
